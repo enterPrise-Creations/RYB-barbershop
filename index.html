@@ -562,7 +562,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" stroke-linecap="round">
           <path d="M6 3v12M6 15l4 4 4-4M14 3v12M6 7h8"/>
         </svg>
-        <div class="hero-ring-text">Est. 2016</div>
+        <div class="hero-ring-text">Master Barbers</div>
       </div>
     </div>
     <div class="hero-badge">✦ Walk-ins welcome</div>
@@ -617,11 +617,6 @@
     <h2>Book an appointment</h2>
   </div>
   <div class="book-card">
-    <div class="tab-bar">
-      <button class="tab-btn active" id="tab-book" onclick="switchTab('book')">New booking</button>
-      <button class="tab-btn" id="tab-appts" onclick="switchTab('appts')">My appointments</button>
-    </div>
-
     <!-- Steps track -->
     <div class="steps-track" id="steps-track">
       <div class="step-item active" id="si1">Service</div>
@@ -731,11 +726,6 @@
           <button class="btn-next" style="max-width:220px;margin:0 auto;" onclick="newBook()">Book another</button>
         </div>
       </div>
-    </div>
-
-    <!-- Appointments tab -->
-    <div class="appts-section" id="appts-tab" style="display:none">
-      <div id="appts-list"></div>
     </div>
   </div>
 </section>
@@ -958,35 +948,6 @@ function newBook(){
   ['f-first','f-last','f-phone','f-email','f-notes'].forEach(id=>document.getElementById(id).value='');
   goTo(1);
 }
-
-function switchTab(t){
-  document.getElementById('tab-book').classList.toggle('active',t==='book');
-  document.getElementById('tab-appts').classList.toggle('active',t==='appts');
-  document.getElementById('book-flow').style.display=t==='book'?'':'none';
-  document.getElementById('steps-track').style.display=t==='book'?'':'none';
-  document.getElementById('appts-tab').style.display=t==='appts'?'':'none';
-  if(t==='appts')renderAppts();
-}
-
-function renderAppts(){
-  const now=new Date();
-  if(!appts.length){document.getElementById('appts-list').innerHTML='<div class="appt-empty">No appointments yet.<br><br><button class="btn-next" style="max-width:180px;margin:0 auto;" onclick="switchTab(\'book\')">Book now</button></div>';return;}
-  document.getElementById('appts-list').innerHTML=appts.map(a=>{
-    const up=a.date>=now;
-    return `<div class="appt-item">
-      <div class="appt-datebox">
-        <div class="appt-day">${a.date.getDate()}</div>
-        <div class="appt-mon">${a.date.toLocaleDateString('en-US',{month:'short'})}</div>
-      </div>
-      <div class="appt-info">
-        <div class="appt-name">${a.svcName} <span class="appt-badge">${up?'upcoming':'past'}</span></div>
-        <div class="appt-meta">${a.time} &middot; ${a.brbName} &middot; ${a.price} &middot; ${a.name}</div>
-      </div>
-      ${up?`<button class="appt-cancel-btn" onclick="cancelAppt(${a.id})">Cancel</button>`:''}
-    </div>`;
-  }).join('');
-}
-function cancelAppt(id){appts=appts.filter(a=>a.id!==id);saveAppts();renderAppts();}
 
 function selectAndScroll(id){
   sel.svc=id;
